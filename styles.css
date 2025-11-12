@@ -1,0 +1,237 @@
+/* --- 1. Basic Reset & Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    /* Define your custom colors */
+    --color-primary-green: #2C5F2D; /* Sophisticated Forest Green */
+    --color-secondary-red: #A30000; /* Deep Romantic Red/Burgundy */
+    --color-background-soft: #F0F0E8; /* Soft Off-White/Cream */
+    --color-text-dark: #333333;
+    --color-text-light: #FFFFFF;
+    
+    /* Fonts */
+    --font-heading: 'Playfair Display', serif; /* Mature/Romantic font */
+    --font-body: 'Montserrat', sans-serif; /* Playful/Readable font */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-background-soft);
+    color: var(--color-text-dark);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1, h2 {
+    font-family: var(--font-heading);
+    color: var(--color-primary-green);
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 2.5em;
+    border-bottom: 3px solid var(--color-secondary-red);
+    padding-bottom: 5px;
+}
+
+/* --- 2. Button Styling --- */
+
+.btn {
+    background-color: var(--color-primary-green);
+    color: var(--color-text-light);
+    border: none;
+    padding: 12px 25px;
+    margin: 8px 0;
+    cursor: pointer;
+    border-radius: 25px; /* Rounded, playful look */
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+}
+
+.btn:hover {
+    background-color: #3C7A3D; /* Slightly lighter green on hover */
+    transform: translateY(-2px);
+}
+
+.primary-btn {
+    background-color: var(--color-secondary-red);
+}
+
+.primary-btn:hover {
+    background-color: #C02020; /* Slightly lighter red on hover */
+}
+
+/* --- 3. Page Section & Container Styling --- */
+
+.page-section {
+    width: 100%;
+    max-width: 700px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* --- 4. Homepage Countdown Styling --- */
+
+.countdown-box {
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(44, 95, 45, 0.05); /* Very light green background */
+    border: 1px dashed var(--color-primary-green);
+    border-radius: 10px;
+}
+
+#countdown-timer {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--color-secondary-red);
+    margin-top: 15px;
+}
+
+#countdown-timer span {
+    display: inline-block;
+    min-width: 50px;
+    padding: 5px;
+    background-color: rgba(163, 0, 0, 0.1); /* Very light red background for numbers */
+    border-radius: 5px;
+    font-family: monospace; /* For a clean, numeric look */
+}
+
+/* --- 5. Quiz Styling --- */
+
+#answer-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two buttons per row */
+    gap: 15px;
+    margin: 25px 0;
+}
+
+#answer-buttons .btn {
+    width: 100%;
+    margin: 0;
+    background-color: var(--color-background-soft);
+    color: var(--color-text-dark);
+    border: 2px solid var(--color-primary-green);
+    font-size: 1em;
+    padding: 15px 10px;
+    box-shadow: none;
+}
+
+#answer-buttons .btn:hover {
+    background-color: rgba(44, 95, 45, 0.1);
+    transform: none;
+}
+
+/* Styles for correct/incorrect answers (added by JS) */
+.correct {
+    background-color: var(--color-primary-green) !important;
+    color: var(--color-text-light) !important;
+    border: 2px solid var(--color-primary-green) !important;
+}
+
+.incorrect {
+    background-color: var(--color-secondary-red) !important;
+    color: var(--color-text-light) !important;
+    border: 2px solid var(--color-secondary-red) !important;
+}
+
+/* --- 6. Footer --- */
+
+footer {
+    text-align: center;
+    padding: 10px;
+    color: var(--color-primary-green);
+    font-style: italic;
+}
+/* --- 7. Animation Keyframes --- */
+
+/* Defines the motion: starts off-screen and invisible, ends in its final position */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* --- 8. Applying Animations --- */
+
+/* Apply the fade and slide to the main page sections */
+.page-section {
+    /* Existing styles here... */
+    /* Add the animation properties below */
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+}
+
+/* Enhance the primary buttons */
+.btn:hover {
+    /* Existing styles here... */
+    /* Enhance the transform property to give a slight press/pop effect */
+    transform: scale(1.02); /* Scale up just a little bit */
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+/* --- 9. Responsive Design (Media Queries) --- */
+
+@media (max-width: 768px) {
+    /* Styles for screens smaller than 768px (most tablets/large phones) */
+
+    h1 {
+        font-size: 2em; /* Shrink the main heading */
+    }
+
+    .page-section {
+        padding: 30px 20px; /* Reduce padding inside the container */
+        margin: 10px; /* Ensure some margin around the box */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Lighter shadow */
+    }
+}
+
+@media (max-width: 600px) {
+    /* Styles for smaller phone screens (600px and below) */
+
+    h1 {
+        font-size: 1.8em; 
+    }
+    
+    #countdown-timer {
+        font-size: 1.5em; /* Shrink countdown text */
+    }
+
+    #countdown-timer span {
+        min-width: 35px; /* Shrink the width of the number boxes */
+        padding: 2px;
+    }
+
+    /* Change the answer buttons from two columns to one column */
+    #answer-buttons {
+        grid-template-columns: 1fr; /* One button per row (1 fractional unit) */
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 15px 10px; /* Ensure buttons are still easy to tap */
+    }
+}

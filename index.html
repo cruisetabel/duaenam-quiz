@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story: A Quiz of Us</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main>
+        <section id="homepage" class="page-section">
+            <header>
+                <h1>Our Story, So Far...</h1>
+                <p>Welcome to the place where all our memories live. Are you ready for some fun?</p>
+            </header>
+            
+            <div class="countdown-box">
+                <h2>Our Anniversary Countdown</h2>
+                <div id="countdown-timer">
+                    <span id="days">00</span> days, 
+                    <span id="hours">00</span> hours, 
+                    <span id="minutes">00</span> minutes, 
+                    <span id="seconds">00</span> seconds
+                </div>
+            </div>
+
+            <button id="start-quiz-btn" class="btn primary-btn">Start Our Quiz Adventure</button>
+        </section>
+
+
+        <section id="quiz-page" class="page-section" style="display: none;">
+            <header>
+                <h1>A Quiz of Us</h1>
+                <p>How well do we *really* know our story? Let's find out!</p>
+            </header>
+            
+            <div class="quiz-container">
+                <div id="quiz-box">
+                    <h2 id="question">Question Text Placeholder</h2>
+                    <div id="answer-buttons" class="btn-grid">
+                        </div>
+                    <button id="next-btn" class="btn" style="display: none;">Next</button>
+                </div>
+
+                <div id="result-box" style="display: none;">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&hearts; Built with love &hearts;</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
